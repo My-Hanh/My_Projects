@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# Local cluster config
+.env
+
+# Downloaded STL-10 data (re-fetched with download=True)
+util/data/
+
+# Trained weights (too large for GitHub; notebook expects this file locally)
+*.pth
+*.pt

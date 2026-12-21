@@ -1,0 +1,53 @@
+#!/bin/bash
+#SBATCH --time=720
+#SBATCH --job-name=JEPA__AE
+#SBATCH --ntasks=1
+#SBATCH --nodes=1
+#SBATCH --gres=gpu:1
+#SBATCH --account=cai_cv
+#SBATCH --partition=gpu
+#SBATCH --output=/cluster/home/mebr/temp/%j_%N__jepa_AE.out
+#SBATCH --error=/cluster/home/mebr/temp/%j_%N__jepa_AE.err
+
+# Load environment variables from .env file
+if [ -f .env ]; then
+  while IFS='=' read -r key value; do
+    if [[ -n "$key" ]]; then
+      export "$key"="$value"
+      echo "Setting environment variable: $key=$value"
+    fi
+  done < .env
+fi
+
+# Assert that VENV_BASE_DIR and ENV_NAME exist
+if [[ -z "$VENV_BASE_DIR" ]]; then
+  echo "Error: VENV_BASE_DIR is not set in .env or environment."
+  exit 1
+fi
+
+if [[ -z "$ENV_NAME" ]]; then
+  echo "Error: ENV_NAME is not set in .env or environment."
+  exit 1
+fi
+
+VENV_PATH="$VENV_BASE_DIR/$ENV_NAME"
+
+module load python/3.12.4
+
+# Check if the virtual environment exists
+if [ -d "$VENV_PATH" ]; then
+    echo "Virtual environment ($ENV_NAME) found. Activating..."
+    source "$VENV_PATH/bin/activate"
+else
+    echo "Virtual environment ($ENV_NAME) not found. Creating..."
+    virtualenv $VENV_PATH
+    unset PIP_TARGET
+    unset PYTHONPATH
+    source "$VENV_PATH/bin/activate"
+    pip install -r $PROJECT_PATH/requirements.txt
+fi
+
+export PYTHONPATH=$PYTHONPATH:$PROJECT_PATH
+
+# run
+python3 -u "$PROJECT_PATH/autoencoder/deep_autoencoder_train.py"
