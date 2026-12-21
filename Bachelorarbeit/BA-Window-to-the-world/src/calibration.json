@@ -1,0 +1,18 @@
+{
+  "screen_width_m": 0.6,
+  "screen_height_m": 0.34,
+  "mediapipe_pupil_distance_norm": 0.11267686054696639,
+  "webcam_offset_x_m": 0.0,
+  "webcam_offset_y_m": -0.19,
+  "webcam_offset_z_m": 0.0,
+  "focal_length_m": 0.0037,
+  "render_camera_vfov_deg": 43.3,
+  "z_reference_depth_m": 0.3,
+  "render_scene_screen_height": 1.7000000000000002,
+  "render_nominal_eye_distance": 1.5,
+  "render_min_eye_distance": 0.129,
+  "render_max_eye_distance": 0.686,
+  "preferred_camera_index": 1400,
+  "preferred_camera_backend": 0,
+  "created_at_unix_s": 1797846934.7416923
+}

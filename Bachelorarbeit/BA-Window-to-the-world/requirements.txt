@@ -1,0 +1,12 @@
+#pip install -r requirements.txt
+#Invoke-WebRequest -Uri "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite" -OutFile "detector.tflite"
+#iwr "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task" -OutFile "face_landmarker.task"
+opencv-python
+mediapipe
+cv2-enumerate-cameras
+setuptools
+numpy
+wxPython
+panda3d
+panda3d-gltf
+panda3d-simplepbr
