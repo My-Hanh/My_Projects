@@ -1,0 +1,19 @@
+# Virtual environments
+.myenv/
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# TensorBoard logs
+runs/
+
+# Trained weights (model.pth is ~400 MB, over GitHub's 100 MB file limit)
+*.pth
+*.pt
+
+# Generated feature-map images
+feature_maps/*.jpg
+feature_maps/*.png

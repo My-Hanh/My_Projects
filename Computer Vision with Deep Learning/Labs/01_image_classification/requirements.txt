@@ -1,0 +1,10 @@
+#python -m pip install -r requirements.txt
+
+torch
+torchvision
+datasets
+matplotlib
+scikit-learn
+numpy
+tensorboard
+pyexpat
